@@ -1,0 +1,23 @@
+<Props
+    title="What the tide leaves"
+    summary=""
+    dateFormatted="March 2026"
+    readTime="6 min"
+    backText="All writing"
+    backHref="/writing"
+/>
+{{-- An essay opens with words only. No cover image here on purpose: the cover already did its work on the index, raised under the reader's cursor. --}}
+<section class="px-6 pt-12 pb-10 sm:px-10 sm:pt-20 sm:pb-14 lg:px-16">
+    <div class="mx-auto max-w-[64rem]">
+        <a href="{backHref}" class="inline-flex items-center gap-x-2 text-sm text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+            <svg viewBox="0 0 16 16" class="size-4 shrink-0 fill-current" aria-hidden="true"><path d="M7.5 12.7 2.8 8l4.7-4.7 1.06 1.06L5.67 7.25H13.2v1.5H5.67l2.89 2.89z"/></svg>
+            {backText}
+        </a>
+
+        <h1 class="display-hero mt-8 max-w-[18ch] font-display font-semibold text-pretty text-ink">{title}</h1>
+
+        <p class="mt-6 max-w-[56ch] font-serif text-lg/8 text-pretty text-muted">{summary}</p>
+
+        <p class="margin-note mt-8 border-t border-line pt-4 text-faint">{dateFormatted} — {readTime} read</p>
+    </div>
+</section>

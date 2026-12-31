@@ -1,0 +1,40 @@
+<Props
+    :writings="[]"
+    heading="Latest writing"
+    note="Notes on building the things above."
+    linkText="All essays"
+    linkHref="/writing"
+    band="border-t border-line py-16 sm:py-24"
+/>
+{{-- The essay list. `band` is the section's outer edge — its divider rule and its vertical rhythm, which travel together: a page whose masthead already closes on a rule passes a band with neither, or the list ends up under two hairlines of different widths with 152px of nothing between them. Words only — no covers, no previews: hovering draws a rule in beside the title and slides it clear, which is the whole invitation. The image treatment belongs to the work index, where there is something to look at. --}}
+<section class="{band} px-6 sm:px-10 lg:px-16">
+    <div class="mx-auto max-w-[64rem]">
+
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
+            <h2 class="display-sub font-display font-semibold text-ink">{heading}</h2>
+
+            <div class="flex items-baseline gap-x-6">
+                <p class="text-sm text-muted">{note}</p>
+                <a href="{linkHref}" class="text-sm text-accent underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{linkText}</a>
+            </div>
+        </div>
+
+        <ul role="list">
+            <Foreach writings="writing">
+            <li class="border-b border-line">
+                <a href="{writing.link}" class="group grid grid-cols-1 gap-x-8 gap-y-2 py-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:grid-cols-[1fr_22rem_8.5rem] sm:items-baseline">
+                    <div class="relative min-w-0 transition-[padding] duration-500 ease-out group-hover:pl-14">
+                        <span class="absolute top-1/2 left-0 h-px w-10 -translate-y-1/2 bg-ink opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100" aria-hidden="true"></span>
+                        <p class="font-display text-xl font-medium tracking-tight text-balance text-ink sm:text-2xl">{writing.title}</p>
+                    </div>
+
+                    <p class="max-w-[44ch] text-base/7 text-pretty text-muted sm:text-sm/6">{writing.summary}</p>
+
+                    <p class="margin-note text-faint group-hover:text-ink sm:text-right">{writing.dateFormatted}</p>
+                </a>
+            </li>
+            </Foreach>
+        </ul>
+
+    </div>
+</section>

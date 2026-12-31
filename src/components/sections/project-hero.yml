@@ -1,0 +1,48 @@
+# The opening of a project page. On the shipped pages every value is read
+# from the matching row of the works collection.
+title: Project header
+description: Number, title, project details and the full-width screen
+fields:
+    frame:
+        type: text
+        label: Number
+        default: "01"
+    title:
+        type: text
+        label: Title
+        default: "Ledger"
+    summary:
+        type: textarea
+        label: Summary
+        rows: 2
+        default: "A portfolio analytics product for people who read numbers all day and want fewer of them."
+    client:
+        type: text
+        label: Client
+        default: "Northgate Capital"
+    year:
+        type: text
+        label: Year
+        default: "2026"
+    kind:
+        type: text
+        label: Kind
+        description: The caption under the screen.
+        default: "Product design and front-end"
+    role:
+        type: text
+        label: Role
+        default: "Design and front-end"
+    deliverables:
+        type: text
+        label: Deliverables
+        description: What was handed over — or what it was built with.
+        default: "Identity, packaging, guidelines"
+    image:
+        type: image
+        label: Screen
+        default: "/images/ledger.jpg"
+    imageAlt:
+        type: text
+        label: Image description
+        default: "A screen from the project"

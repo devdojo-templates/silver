@@ -1,0 +1,30 @@
+# The masthead of an essay. Values come from the matching row of the
+# writings collection on the shipped page.
+title: Essay header
+description: The back link, essay title, summary and date line
+fields:
+    title:
+        type: text
+        label: Title
+        default: "What the tide leaves"
+    summary:
+        type: textarea
+        label: Summary
+        rows: 3
+        default: ""
+    dateFormatted:
+        type: text
+        label: Date
+        default: "March 2026"
+    readTime:
+        type: text
+        label: Reading time
+        default: "6 min"
+    backText:
+        type: text
+        label: Back link text
+        default: "All writing"
+    backHref:
+        type: url
+        label: Back link
+        default: "/writing"

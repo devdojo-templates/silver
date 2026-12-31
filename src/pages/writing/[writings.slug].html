@@ -1,0 +1,12 @@
+{{-- One page per row of the writings collection. Inside this file writings is the matched essay and entries is the whole list. --}}
+<LayoutsMain :title="writings.title" :description="writings.summary" current="/writing">
+    <SectionsEntryHeader
+        :title="writings.title"
+        :summary="writings.summary"
+        :dateFormatted="writings.dateFormatted"
+        :readTime="writings.readTime" />
+
+    <SectionsEntryBody :body="writings.content" />
+
+    <SectionsEntryNav :entries="entries" :current="writings.slug" />
+</LayoutsMain>

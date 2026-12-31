@@ -1,0 +1,29 @@
+# The history register on the about page. Rows live in site.json under
+# timeline, because they belong to the person rather than to one page.
+title: Selected history
+description: The register of years, shows and commissions
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Selected history"
+    timeline:
+        type: repeater
+        label: Entries
+        add_button_label: "Add entry"
+        item_label: title
+        source: site.timeline
+        sub_fields:
+            year:
+                type: text
+                label: Year
+                default: "2026"
+            title:
+                type: text
+                label: Title
+                default: "New entry"
+            detail:
+                type: textarea
+                label: Detail
+                rows: 2
+                default: "One line of context."

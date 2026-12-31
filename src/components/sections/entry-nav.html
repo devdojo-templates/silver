@@ -1,0 +1,27 @@
+<Props
+    :entries="[]"
+    heading="Keep reading"
+    current=""
+/>
+{{-- The other essays, listed at the foot of one. The full collection is passed in, minus the essay just finished — the page hands over its own slug as `current` — so a reader who reaches the end lands on the same index they would have scrolled to anyway. --}}
+<section class="border-t border-line px-6 py-14 sm:px-10 sm:py-20 lg:px-16">
+    <div class="mx-auto max-w-[64rem]">
+        <h2 class="display-sub font-display font-semibold text-ink">{heading}</h2>
+
+        <ul role="list" class="mt-8 border-t border-line">
+            <Foreach entries="entry">
+            <If condition="entry.slug != current">
+            <li class="border-b border-line">
+                <a href="{entry.link}" class="group flex flex-col gap-y-1 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-8">
+                    <div class="relative min-w-0 transition-[padding] duration-500 ease-out group-hover:pl-12">
+                        <span class="absolute top-1/2 left-0 h-px w-8 -translate-y-1/2 bg-ink opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100" aria-hidden="true"></span>
+                        <p class="font-display text-base font-medium tracking-tight text-ink">{entry.title}</p>
+                    </div>
+                    <p class="margin-note shrink-0 text-faint group-hover:text-ink">{entry.dateFormatted}</p>
+                </a>
+            </li>
+            </If>
+            </Foreach>
+        </ul>
+    </div>
+</section>

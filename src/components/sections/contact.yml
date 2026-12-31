@@ -1,0 +1,27 @@
+# The closing block. The email button is the one filled button on the site —
+# keep any other action on the page as a link.
+title: Contact close
+description: The closing heading, note and email button
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Something that needs building?"
+    body:
+        type: textarea
+        label: Body
+        rows: 3
+        default: "I take on a handful of product and interface projects a year, mostly with small teams. Tell me what you are making and where it is stuck."
+    email:
+        type: text
+        label: Email address
+        description: Shown as the button label and used as the mail link.
+        default: "jack@silver.studio"
+    secondaryText:
+        type: text
+        label: Secondary link text
+        default: "See the full index"
+    secondaryHref:
+        type: url
+        label: Secondary link
+        default: "/work"

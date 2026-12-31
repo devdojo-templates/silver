@@ -1,0 +1,18 @@
+{{-- One page per row of the works collection. Inside this file works is the matched project and entries is the whole index. --}}
+<LayoutsMain :title="works.title" :description="works.summary" current="/work">
+    <SectionsProjectHero
+        :frame="works.frame"
+        :title="works.title"
+        :summary="works.summary"
+        :client="works.client"
+        :year="works.year"
+        :kind="works.kind"
+        :role="works.role"
+        :deliverables="works.deliverables"
+        :image="works.image"
+        :imageAlt="works.imageAlt" />
+
+    <SectionsEntryBody :body="works.content" />
+
+    <SectionsRelatedFrames :entries="entries" :current="works.slug" />
+</LayoutsMain>

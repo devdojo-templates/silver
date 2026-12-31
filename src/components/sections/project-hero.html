@@ -1,0 +1,56 @@
+<Props
+    frame="01"
+    title="Ledger"
+    summary="A portfolio analytics product for people who read numbers all day and want fewer of them."
+    client="Northgate Capital"
+    year="2026"
+    kind="Product design and front-end"
+    role="Design and front-end"
+    deliverables="Identity, packaging, guidelines"
+    image="/images/ledger.jpg"
+    imageAlt="A screen from the project"
+    backText="All work"
+    backHref="/work"
+/>
+{{-- A project opens with its own screen running the full width of the page. The particulars sit above it as a register, which is the only place on the site where a table of facts is the right answer. --}}
+<section class="pb-14 sm:pb-20">
+    <div class="px-6 pt-12 sm:px-10 sm:pt-20 lg:px-16">
+        <div class="mx-auto max-w-[64rem]">
+            <a href="{backHref}" class="inline-flex items-center gap-x-2 text-sm text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                <svg viewBox="0 0 16 16" class="size-4 shrink-0 fill-current" aria-hidden="true"><path d="M7.5 12.7 2.8 8l4.7-4.7 1.06 1.06L5.67 7.25H13.2v1.5H5.67l2.89 2.89z"/></svg>
+                {backText}
+            </a>
+
+            <p class="margin-note mt-8 text-faint">{frame}</p>
+
+            <h1 class="display-hero mt-4 max-w-[16ch] font-display font-semibold text-balance text-ink">{title}</h1>
+
+            <p class="mt-6 max-w-[52ch] font-serif text-lg/8 text-pretty text-muted">{summary}</p>
+
+            <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-6 sm:grid-cols-4">
+                <div>
+                    <dt class="margin-note text-faint">Client</dt>
+                    <dd class="mt-1.5 text-sm text-ink">{client}</dd>
+                </div>
+                <div>
+                    <dt class="margin-note text-faint">Year</dt>
+                    <dd class="mt-1.5 text-sm text-ink tabular-nums">{year}</dd>
+                </div>
+                <div>
+                    <dt class="margin-note text-faint">Role</dt>
+                    <dd class="mt-1.5 text-sm text-ink">{role}</dd>
+                </div>
+                <div>
+                    <dt class="margin-note text-faint">Deliverables</dt>
+                    <dd class="mt-1.5 text-sm text-ink">{deliverables}</dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <img src="{image}" alt="{imageAlt}" width="1600" height="900" fetchpriority="high" decoding="async" class="mt-12 aspect-16/9 w-full object-cover sm:mt-16" data-reveal>
+
+    <div class="px-6 sm:px-10 lg:px-16">
+        <p class="margin-note mx-auto mt-4 max-w-[64rem] text-faint">{kind}</p>
+    </div>
+</section>

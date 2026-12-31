@@ -1,0 +1,21 @@
+# The about page's opening: portrait beside running text.
+title: About introduction
+description: The portrait, its caption, and the biography column
+fields:
+    image:
+        type: image
+        label: Portrait
+        default: "/images/portrait.jpg"
+    imageAlt:
+        type: text
+        label: Image description
+        default: "Jack Reed at the studio window"
+    caption:
+        type: text
+        label: Caption
+        description: Printed on the rule under the portrait.
+        default: "Rotterdam, 2025."
+    body:
+        type: richtext
+        label: Biography
+        default: ""

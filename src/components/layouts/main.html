@@ -1,0 +1,53 @@
+<Props title="Home" description="" current="/" />
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{title} · {site.name}</title>
+    <meta name="description" content="{description}">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <!-- Archivo carries the headings, the navigation and the margin notes; Literata is the reading voice for essays. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+
+    <!-- Loads Tailwind, then the tokens, the type scale, the prose rules and the motion system -->
+    <Vite src="src/css/site.css" />
+
+    <!-- Flags JavaScript before first paint so scroll reveals never flash -->
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="/js/main.js" defer></script>
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink antialiased" data-instant-navigation>
+<!--
+    THESIS: a developer-designer's site laid out as a printed index. The
+    work leads and the interface is the margin set around it. Refuses the
+    centred hero over a grid of three equal cards.
+    OWN-WORLD: warm paper ground, ink and two quieter tiers of grey, no
+    colour at all, a single hairline weight, a grotesque against a reading
+    serif, screens that run to the edge of the page.
+    STORY: the visitor sees the work first, reads down a sequence, and
+    leaves knowing the name and how to reach it.
+    FIRST VIEWPORT: a fixed identity rail at the left, a serif statement and
+    the first full-bleed project screen at the right, numbered in the margin.
+    FORM: numbered index with a fixed rail.
+    FINISH: unreviewed and undocumented is unfinished; this build ends with
+    the finish review, the verdict, and the design system recorded.
+-->
+
+    <Rail :links="site.nav_links" :social="site.social_links" :current="current" />
+
+    <div class="lg:pl-[17rem]">
+        <main class="isolate">
+            <Slot />
+        </main>
+
+        <Footer :links="site.nav_links" :social="site.social_links" />
+    </div>
+
+</body>
+</html>

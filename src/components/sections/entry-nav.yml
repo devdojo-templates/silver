@@ -1,0 +1,27 @@
+# The list at the foot of an essay. It receives the whole writings
+# collection, so it stays in step with the index automatically.
+title: Keep reading
+description: The other essays, listed under the one just read
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Keep reading"
+    entries:
+        type: repeater
+        label: Essays
+        add_button_label: "Add essay"
+        item_label: title
+        sub_fields:
+            title:
+                type: text
+                label: Title
+                default: "New essay"
+            dateFormatted:
+                type: text
+                label: Date
+                default: "March 2026"
+            link:
+                type: url
+                label: Links to
+                default: "/writing/new-essay"

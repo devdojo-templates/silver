@@ -1,0 +1,32 @@
+<Props
+    :links="[]"
+    :social="[]"
+    name="Jack Reed"
+    note="Built and maintained in Rotterdam. Always happy to talk shop."
+/>
+{{-- A quiet close. The rail already carries the identity, so the footer only has to end the page and repeat the links for anyone who scrolled past them on a phone. --}}
+<footer class="border-t border-line px-6 py-12 sm:px-10 lg:px-16">
+    <div class="mx-auto flex max-w-[64rem] flex-col gap-y-8 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <p class="font-display text-base font-medium tracking-tight text-ink">{name}</p>
+            <p class="mt-1 max-w-[46ch] text-sm/6 text-pretty text-muted">{note}</p>
+        </div>
+
+        <div class="flex flex-col gap-y-4 sm:items-end">
+            <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
+                <Foreach links="link">
+                <li class="text-sm">
+                    <a href="{link.url}" class="font-normal text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{link.text}</a>
+                </li>
+                </Foreach>
+                <Foreach social="item">
+                <li class="text-sm">
+                    <a href="{item.url}" target="_blank" rel="noopener" class="font-normal text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{item.text}</a>
+                </li>
+                </Foreach>
+            </ul>
+
+            <p class="margin-note text-faint">&copy; 2026 {name}</p>
+        </div>
+    </div>
+</footer>

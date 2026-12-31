@@ -1,0 +1,29 @@
+# The opening statement on the home page. Keep it to a sentence — the first
+# project should be visible underneath it without scrolling.
+title: Opening statement
+description: The serif statement, supporting line and availability note
+fields:
+    statement:
+        type: textarea
+        label: Statement
+        rows: 2
+        description: One sentence. It sets the voice for the whole site.
+        default: "I design and build interfaces that people have to read every day."
+    supporting:
+        type: textarea
+        label: Supporting paragraph
+        rows: 3
+        default: "Independent since 2024, working with small teams who need one person holding design and code together. Eight projects below, newest first."
+    availability:
+        type: text
+        label: Availability note
+        description: Shown beside the amber dot. Clear it to hide the dot line.
+        default: "Taking project work from spring 2027."
+    linkText:
+        type: text
+        label: Link text
+        default: "Read the writing"
+    linkHref:
+        type: url
+        label: Link
+        default: "/writing"

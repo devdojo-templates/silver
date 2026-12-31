@@ -1,0 +1,303 @@
+/*
+    Silver — the entire design system in one file.
+
+    Inlined right after Tailwind by @vite in the layout, so everything here
+    reaches every page. The @theme block below is the ONLY place a real
+    colour or font value appears in this template: the tokens become real
+    Tailwind utilities (bg-canvas, text-ink, text-muted, border-line,
+    text-accent, font-display), and no section ever writes a hex again.
+    Retune the palette here and the whole site moves with it.
+*/
+
+@theme {
+    /*
+        Paper first. The site is printed on canvas; surface is the one
+        recessed plane, used for quiet blocks and the about column.
+    */
+    --color-canvas: #faf9f7;
+    --color-surface: #f1eee9;
+
+    /*
+        Three tiers of type, warm rather than neutral so they sit on paper
+        instead of on top of it. Body copy uses ink or muted only — faint is
+        for metadata and UI edges, never for a sentence. All three clear 4.5:1
+        on canvas, because the margin notes carry real information — dates,
+        frame numbers, counts — and a reader who cannot make them out has lost
+        the sequence the whole layout is built on.
+    */
+    --color-ink: #1a1815;
+    --color-muted: #635d54;
+    --color-faint: #787165;
+
+    /* The single hairline weight in the design, mixed from the paper. */
+    --color-line: #e4dfd6;
+
+    /*
+        The accent is black. There is no colour in this template at all — the
+        hierarchy is carried entirely by weight, size and the three tiers of
+        grey above. Accent marks the things that respond: links, the active
+        rail marker, focus rings, the one filled button. Because it matches
+        ink, anything already at full weight signals hover by movement rather
+        than by changing colour.
+    */
+    --color-accent: #1a1815;
+    --color-accent-ink: #faf9f7;
+
+    --font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-serif: "Literata", Georgia, "Times New Roman", serif;
+
+    /* One easing everywhere: quick out, long soft settle. */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+    The display scale. Fluid between phone and desktop so a headline never
+    needs a breakpoint, and tight enough in the leading that two lines read
+    as one object.
+*/
+.display-hero {
+    font-size: clamp(2.5rem, 6.2vw, 4.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+}
+
+.display-section {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+}
+
+.display-sub {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.016em;
+}
+
+/*
+    The margin note. Small, tracked, and used for real sequence data only:
+    frame numbers, years, capture details. It is the rebate printed beside a
+    negative, not a decorative label above a heading.
+*/
+.margin-note {
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+/*
+    Article body. A custom prose class rather than the typography plugin, so
+    every element that can come out of the writing collection is styled with
+    the tokens above. Width is set in the markup with max-w-[68ch].
+*/
+.prose {
+    font-family: var(--font-serif);
+    font-size: var(--text-base);
+    line-height: --spacing(7);
+    color: var(--color-muted);
+}
+
+.prose > * + * {
+    margin-top: --spacing(6);
+}
+
+.prose h2,
+.prose h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.018em;
+}
+
+.prose h2 {
+    font-size: var(--text-2xl);
+    line-height: --spacing(8);
+    font-weight: var(--font-weight-semibold);
+    margin-top: --spacing(12);
+}
+
+.prose h3 {
+    font-size: var(--text-lg);
+    line-height: --spacing(7);
+    font-weight: var(--font-weight-semibold);
+    margin-top: --spacing(10);
+}
+
+.prose strong {
+    color: var(--color-ink);
+    font-weight: var(--font-weight-semibold);
+}
+
+.prose em {
+    font-style: italic;
+}
+
+.prose a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+@variant hover {
+    .prose a {
+        text-decoration-thickness: 2px;
+    }
+}
+
+.prose ul,
+.prose ol {
+    padding-left: --spacing(5);
+}
+
+.prose ul {
+    list-style-type: disc;
+}
+
+.prose ol {
+    list-style-type: decimal;
+}
+
+.prose li + li {
+    margin-top: --spacing(2);
+}
+
+.prose blockquote {
+    border-left: 2px solid var(--color-accent);
+    padding-left: --spacing(5);
+    font-style: italic;
+    color: var(--color-ink);
+}
+
+.prose img {
+    width: 100%;
+    border-radius: var(--radius-xs);
+    outline: 1px solid --alpha(var(--color-ink) / 10%);
+    outline-offset: -1px;
+}
+
+.prose code {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    background-color: var(--color-surface);
+    padding: --spacing(0.5) --spacing(1.5);
+    border-radius: var(--radius-xs);
+    color: var(--color-ink);
+}
+
+.prose pre {
+    background-color: var(--color-surface);
+    padding: --spacing(5);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+}
+
+.prose pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+/*
+    Scroll reveals. IntersectionObserver flips .is-visible on each
+    [data-reveal] element as it arrives (see public/js/main.js). The hidden
+    state lives inside the .js class the layout sets before first paint, so
+    with JavaScript off or broken nothing is ever hidden. Stagger a row by
+    setting --reveal-delay.
+*/
+.js [data-reveal] {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+        opacity 0.8s var(--ease-out),
+        translate 0.8s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/*
+    Anything already on screen when the page loads is shown outright, with no
+    transition to run. A reveal belongs to content you scroll to; animating
+    the first viewport only risks a screenshot service — which captures on
+    load, and throttles transitions in an off-screen tab — photographing a
+    half-faded page.
+*/
+.js [data-reveal].is-shown {
+    opacity: 1;
+    translate: none;
+    transition: none;
+}
+
+.stagger > *:nth-child(2) {
+    --reveal-delay: 80ms;
+}
+
+.stagger > *:nth-child(3) {
+    --reveal-delay: 160ms;
+}
+
+.stagger > *:nth-child(4) {
+    --reveal-delay: 240ms;
+}
+
+/*
+    The peek. On the writing index a cover image tracks the cursor as the
+    reader moves down the list of titles. It is positioned by main.js
+    through --peek-x / --peek-y and only ever shown on a fine pointer, so
+    touch devices get the plain list and lose nothing.
+*/
+.peek {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: 18rem;
+    translate: calc(var(--peek-x, 0px) - 50%) calc(var(--peek-y, 0px) - 50%);
+    opacity: 0;
+    scale: 0.96;
+    transition:
+        opacity 0.35s var(--ease-out),
+        scale 0.35s var(--ease-out);
+    pointer-events: none;
+}
+
+.peek.is-open {
+    opacity: 1;
+    scale: 1;
+}
+
+@media (pointer: coarse) {
+    .peek {
+        display: none;
+    }
+}
+
+/*
+    Reduced motion. Everything that moves resolves to its finished state —
+    reveals become fully visible rather than staying at opacity 0, and the
+    peek simply never appears.
+*/
+@media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+
+    .peek {
+        display: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

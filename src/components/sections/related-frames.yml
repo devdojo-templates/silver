@@ -1,0 +1,31 @@
+# The plates at the foot of a series page. It receives the whole works
+# collection, so it never falls out of step with the sheet.
+title: More work
+description: The other projects, as small screens
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "More work"
+    entries:
+        type: repeater
+        label: Projects
+        add_button_label: "Add project"
+        item_label: title
+        sub_fields:
+            frame:
+                type: text
+                label: Number
+                default: "09"
+            title:
+                type: text
+                label: Title
+                default: "New project"
+            image:
+                type: image
+                label: Screen
+                default: "/images/ledger.jpg"
+            link:
+                type: url
+                label: Links to
+                default: "/work/new-project"

@@ -1,0 +1,28 @@
+<Props
+    :entries="[]"
+    heading="More work"
+    current=""
+/>
+{{-- The rest of the work, at the foot of a project. Small screens rather than a text list, because someone who reached the end of one case study is looking for another thing to look at, not another headline. The page passes its own slug as `current` so the project you are already reading is not offered back to you. --}}
+<section class="border-t border-line px-6 py-14 sm:px-10 sm:py-20 lg:px-16">
+    <div class="mx-auto max-w-[64rem]">
+        <h2 class="display-sub font-display font-semibold text-ink">{heading}</h2>
+
+        <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+            <Foreach entries="entry">
+            <If condition="entry.slug != current">
+            <a href="{entry.link}" class="group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                <div class="overflow-hidden bg-surface">
+                    <img src="{entry.image}" alt="" width="1600" height="1067" loading="lazy" decoding="async" class="aspect-3/2 w-full object-cover outline-1 -outline-offset-1 outline-ink/10 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                </div>
+
+                <div class="mt-3 flex items-baseline gap-x-3 border-t border-line pt-2.5">
+                    <p class="margin-note shrink-0 text-faint group-hover:text-ink">{entry.frame}</p>
+                    <p class="min-w-0 flex-1 text-sm font-medium text-ink">{entry.title}</p>
+                </div>
+            </a>
+            </If>
+            </Foreach>
+        </div>
+    </div>
+</section>

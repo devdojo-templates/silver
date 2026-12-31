@@ -1,0 +1,24 @@
+<Props
+    heading="Something that needs building?"
+    body="I take on a handful of product and interface projects a year, mostly with small teams. Tell me what you are making and where it is stuck."
+    email="jack@silver.studio"
+    secondaryText="See the full index"
+    secondaryHref="/work"
+/>
+{{-- The close. One real address at display size instead of a form nobody fills in, and the only filled button on the site sits here, in ink. Because the accent IS ink, the button cannot answer a hover with colour — the arrow moves instead, which is the rule the rest of the template already follows. --}}
+<section class="border-t border-line px-6 py-16 sm:px-10 sm:py-24 lg:px-16">
+    <div class="mx-auto max-w-[64rem]" data-reveal>
+        <h2 class="display-section max-w-[22ch] font-display font-semibold text-balance text-ink">{heading}</h2>
+
+        <p class="mt-6 max-w-[56ch] text-base/7 text-pretty text-muted">{body}</p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href="mailto:{email}" class="group inline-flex items-center gap-x-2.5 bg-ink py-3 pr-4 pl-5 text-sm font-medium text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                {email}
+                <svg viewBox="0 0 16 16" class="size-4 shrink-0 fill-current transition-transform duration-300 ease-out group-hover:translate-x-1" aria-hidden="true"><path d="M8.5 3.3 13.2 8l-4.7 4.7-1.06-1.06 2.89-2.89H2.8V7.25h7.53L7.44 4.36z"/></svg>
+            </a>
+
+            <a href="{secondaryHref}" class="text-sm text-accent underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{secondaryText}</a>
+        </div>
+    </div>
+</section>

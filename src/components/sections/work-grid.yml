@@ -1,0 +1,58 @@
+# The work grid. The projects come from the works collection, so adding a
+# row in Content adds a project here and on the index at the same time. The
+# first project in the collection is the one that runs wide.
+title: Work grid
+description: The grid of project screens, numbered and titled in the margin
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Selected work"
+    note:
+        type: text
+        label: Note
+        description: Sits opposite the heading on the hairline rule.
+        default: "Eight projects, newest first."
+    linkText:
+        type: text
+        label: Link text
+        default: "Full index"
+    linkHref:
+        type: url
+        label: Link
+        default: "/work"
+    works:
+        type: repeater
+        label: Projects
+        add_button_label: "Add project"
+        item_label: title
+        sub_fields:
+            frame:
+                type: text
+                label: Number
+                default: "09"
+            title:
+                type: text
+                label: Title
+                default: "New project"
+            year:
+                type: text
+                label: Year
+                default: "2026"
+            summary:
+                type: textarea
+                label: Summary
+                rows: 2
+                default: "One line on what the project was."
+            image:
+                type: image
+                label: Screen
+                default: "/images/ledger.jpg"
+            imageAlt:
+                type: text
+                label: Image description
+                default: "A project screen"
+            link:
+                type: url
+                label: Links to
+                default: "/work/new-project"

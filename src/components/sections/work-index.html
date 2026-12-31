@@ -1,0 +1,37 @@
+<Props :works="[]" />
+{{-- The full index. No plates until you ask for one: hovering a row draws a rule in beside the title, slides it clear, and raises that project's screen under the cursor. On touch, or with reduced motion, it stays a clean typographic register and loses nothing. --}}
+<section class="px-6 pb-16 sm:px-10 sm:pb-24 lg:px-16">
+    <div class="mx-auto max-w-[64rem]">
+        <ul role="list" class="border-t border-line">
+            <Foreach works="work">
+            <li class="border-b border-line" data-peek-src="{work.image}">
+                <a href="{work.link}" class="group grid grid-cols-1 gap-x-8 gap-y-3 py-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:grid-cols-[3rem_1fr_13rem] sm:items-baseline">
+                    <p class="margin-note text-faint group-hover:text-ink max-sm:hidden">{work.frame}</p>
+
+                    <div class="min-w-0">
+                        <div class="relative transition-[padding] duration-500 ease-out group-hover:pl-14">
+                            <span class="absolute top-1/2 left-0 h-px w-10 -translate-y-1/2 bg-ink opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100" aria-hidden="true"></span>
+                            <p class="font-display text-xl font-medium tracking-tight text-balance text-ink sm:text-2xl">{work.title}</p>
+                        </div>
+
+                        <p class="mt-2 max-w-[54ch] text-base/6 text-pretty text-muted sm:text-sm/6">{work.summary}</p>
+                    </div>
+
+                    <div class="shrink-0 sm:text-right">
+                        <p class="text-sm text-muted">{work.client}</p>
+                        <p class="margin-note mt-1 text-faint">{work.kind} — {work.year}</p>
+                    </div>
+                </a>
+            </li>
+            </Foreach>
+        </ul>
+
+        <div class="peek" data-peek aria-hidden="true">
+            <Foreach works="work">
+            <If loop.first>
+            <img src="{work.image}" alt="" width="1600" height="1067" loading="lazy" decoding="async" class="aspect-3/2 w-full object-cover shadow-2xl shadow-ink/20 outline-1 -outline-offset-1 outline-ink/10">
+            </If>
+            </Foreach>
+        </div>
+    </div>
+</section>

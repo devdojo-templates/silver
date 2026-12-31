@@ -1,0 +1,17 @@
+<Props
+    image="/images/portrait.jpg"
+    imageAlt="Jack Reed at the studio window"
+    caption="Rotterdam, 2025."
+    body=""
+/>
+{{-- Portrait left, prose right. The one section on the site that sets a picture beside running text instead of underneath it, which is what makes the about page feel like a different room. --}}
+<section class="px-6 pb-16 sm:px-10 sm:pb-24 lg:px-16">
+    <div class="mx-auto grid max-w-[64rem] grid-cols-1 items-start gap-x-14 gap-y-10 lg:grid-cols-[19rem_1fr]">
+        <figure data-reveal>
+            <img src="{image}" alt="{imageAlt}" width="1200" height="1600" class="aspect-3/4 w-full object-cover outline-1 -outline-offset-1 outline-ink/10">
+            <figcaption class="margin-note mt-3 border-t border-line pt-2.5 text-faint">{caption}</figcaption>
+        </figure>
+
+        <div class="prose max-w-[68ch]">{!! body !!}</div>
+    </div>
+</section>

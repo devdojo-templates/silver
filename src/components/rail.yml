@@ -1,0 +1,61 @@
+# The identity column. The links and social list come from site.json, so
+# editing them here changes every page at once.
+title: Identity rail
+description: The fixed left column — mark, name, bio, navigation and social
+fields:
+    name:
+        type: text
+        label: Your name
+        default: "Jack Reed"
+    role:
+        type: text
+        label: Role
+        description: The line under your name.
+        default: "Developer and designer"
+    bio:
+        type: textarea
+        label: Short bio
+        rows: 3
+        description: Two lines at most — the rail is narrow.
+        default: "Rotterdam, since 2022. Available for product and interface work."
+    colophon:
+        type: textarea
+        label: Colophon
+        rows: 2
+        description: The small note at the foot of the rail.
+        default: "Set in Archivo and Literata. Built by hand."
+    current:
+        type: text
+        label: Current page path
+        description: Set by each page — the matching link gets the amber rule.
+        default: "/"
+    links:
+        type: repeater
+        label: Navigation links
+        add_button_label: "Add link"
+        item_label: text
+        source: site.nav_links
+        sub_fields:
+            text:
+                type: text
+                label: Label
+                default: "New link"
+            url:
+                type: url
+                label: Link
+                default: "/"
+    social:
+        type: repeater
+        label: Social links
+        add_button_label: "Add link"
+        item_label: text
+        source: site.social_links
+        sub_fields:
+            text:
+                type: text
+                label: Label
+                default: "New link"
+            url:
+                type: url
+                label: Link
+                default: "https://example.com"

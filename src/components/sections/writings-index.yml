@@ -1,0 +1,50 @@
+# The essay list. Rows come from the writings collection. There is no cover
+# image here on purpose — hovering moves the title rather than raising a
+# picture, and the previews belong to the work index.
+title: Writing index
+description: The list of essays, with the sliding hover rule
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Latest writing"
+    note:
+        type: text
+        label: Note
+        default: "Notes on building the things above."
+    linkText:
+        type: text
+        label: Link text
+        default: "All essays"
+    linkHref:
+        type: url
+        label: Link
+        default: "/writing"
+    writings:
+        type: repeater
+        label: Essays
+        add_button_label: "Add essay"
+        item_label: title
+        sub_fields:
+            title:
+                type: text
+                label: Title
+                default: "New essay"
+            summary:
+                type: textarea
+                label: Summary
+                rows: 2
+                default: "One line on what the essay covers."
+            dateFormatted:
+                type: text
+                label: Date
+                description: Shown at the end of the row, e.g. March 2026.
+                default: "March 2026"
+            readTime:
+                type: text
+                label: Reading time
+                default: "5 min"
+            link:
+                type: url
+                label: Links to
+                default: "/writing/new-essay"

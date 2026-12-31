@@ -1,0 +1,24 @@
+<Props
+    statement="I design and build interfaces that people have to read every day."
+    supporting="Independent since 2024, working with small teams who need one person holding design and code together. Eight projects below, newest first."
+    availability="Taking project work from spring 2027."
+    linkText="Read the writing"
+    linkHref="/writing"
+/>
+{{-- The opening statement. Deliberately short: the first project should be climbing into view directly under it, because the work is the argument. --}}
+<section class="px-6 pt-12 pb-14 sm:px-10 sm:pt-20 sm:pb-20 lg:px-16">
+    <div class="mx-auto max-w-[64rem]" data-reveal>
+        <h1 class="display-section max-w-[26ch] font-serif text-balance text-ink">{statement}</h1>
+
+        <p class="mt-7 max-w-[62ch] text-base/7 text-pretty text-muted">{supporting}</p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <p class="flex items-center gap-x-2.5 text-sm text-ink">
+                <span class="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                {availability}
+            </p>
+
+            <a href="{linkHref}" class="text-sm text-accent underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{linkText}</a>
+        </div>
+    </div>
+</section>

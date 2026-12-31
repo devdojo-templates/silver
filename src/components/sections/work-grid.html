@@ -1,0 +1,42 @@
+<Props
+    :works="[]"
+    heading="Selected work"
+    note="Eight projects, newest first."
+    linkText="Full index"
+    linkHref="/work"
+/>
+{{-- The work grid. The lead project breaks the grid and runs wide; every screen carries its number, title and year on a hairline rule beneath it. Reads the works collection directly — it binds globally, like the site record. --}}
+<section class="px-6 pb-16 sm:px-10 sm:pb-24 lg:px-16">
+    <div class="mx-auto max-w-[64rem]">
+
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
+            <h2 class="display-sub font-display font-semibold text-ink">{heading}</h2>
+
+            <div class="flex items-baseline gap-x-6">
+                <p class="text-sm text-muted">{note}</p>
+                <a href="{linkHref}" class="text-sm text-accent underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{linkText}</a>
+            </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:mt-12 sm:grid-cols-2 sm:[&>*:first-child]:col-span-2 sm:[&>*:first-child_img]:aspect-16/9">
+            <Foreach works="work">
+            <article data-reveal>
+                <a href="{work.link}" class="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                    <div class="overflow-hidden bg-surface">
+                        <img src="{work.image}" alt="{work.imageAlt}" width="1600" height="1067" loading="lazy" decoding="async" class="aspect-3/2 w-full object-cover outline-1 -outline-offset-1 outline-ink/10 transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+                    </div>
+
+                    <div class="mt-4 flex items-baseline gap-x-4 border-t border-line pt-3">
+                        <p class="margin-note shrink-0 text-faint group-hover:text-ink">{work.frame}</p>
+                        <p class="min-w-0 flex-1 font-display text-base font-medium tracking-tight text-ink">{work.title}</p>
+                        <p class="margin-note shrink-0 text-faint">{work.year}</p>
+                    </div>
+
+                    <p class="mt-2 max-w-[52ch] text-sm/6 text-pretty text-muted">{work.summary}</p>
+                </a>
+            </article>
+            </Foreach>
+        </div>
+
+    </div>
+</section>

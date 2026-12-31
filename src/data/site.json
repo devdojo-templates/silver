@@ -1,0 +1,65 @@
+{
+    "name": "Silver",
+    "owner": "Jack Reed",
+    "role": "Developer and designer",
+    "bio": "Rotterdam, since 2022. Available for product and interface work.",
+    "email": "jack@silver.studio",
+    "location": "Rotterdam",
+    "availability": "Taking project work from spring 2027.",
+    "colophon": "Set in Archivo and Literata. Built by hand.",
+    "nav_links": [
+        {
+            "text": "Work",
+            "url": "/work"
+        },
+        {
+            "text": "Writing",
+            "url": "/writing"
+        },
+        {
+            "text": "About",
+            "url": "/about"
+        }
+    ],
+    "social_links": [
+        {
+            "text": "GitHub",
+            "url": "https://github.com"
+        },
+        {
+            "text": "Read.cv",
+            "url": "https://read.cv"
+        },
+        {
+            "text": "Email",
+            "url": "mailto:jack@silver.studio"
+        }
+    ],
+    "timeline": [
+        {
+            "year": "2026",
+            "title": "Meridian",
+            "detail": "A full identity for a cartography studio — nineteen marks drawn on one grid, all of them legible at sixteen pixels."
+        },
+        {
+            "year": "2025",
+            "title": "Tideline and Foundry",
+            "detail": "A studio site where the photography sets the grid, and the release of a six-weight text family after four years of evenings."
+        },
+        {
+            "year": "2024",
+            "title": "Northwind and Cadence",
+            "detail": "Packaging for a tool company that needed no persuading, and a design system four product teams adopted rather than tolerated."
+        },
+        {
+            "year": "2023",
+            "title": "Halcyon and Beacon",
+            "detail": "Three years of festival posters built from one rule, and a reading app designed around putting the phone down."
+        },
+        {
+            "year": "2022",
+            "title": "Rotterdam",
+            "detail": "Moved over from Oslo, left the agency, and started taking my own clients."
+        }
+    ]
+}

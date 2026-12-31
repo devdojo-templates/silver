@@ -1,0 +1,44 @@
+# The page close. Links repeat site.json so the phone layout still reaches
+# everything after a long scroll.
+title: Footer
+description: The closing rule, name, note and repeated links
+fields:
+    name:
+        type: text
+        label: Name
+        default: "Jack Reed"
+    note:
+        type: textarea
+        label: Closing note
+        rows: 2
+        default: "Built and maintained in Rotterdam. Always happy to talk shop."
+    links:
+        type: repeater
+        label: Navigation links
+        add_button_label: "Add link"
+        item_label: text
+        source: site.nav_links
+        sub_fields:
+            text:
+                type: text
+                label: Label
+                default: "New link"
+            url:
+                type: url
+                label: Link
+                default: "/"
+    social:
+        type: repeater
+        label: Social links
+        add_button_label: "Add link"
+        item_label: text
+        source: site.social_links
+        sub_fields:
+            text:
+                type: text
+                label: Label
+                default: "New link"
+            url:
+                type: url
+                label: Link
+                default: "https://example.com"

@@ -1,0 +1,19 @@
+# The masthead used by the index pages. The meta line sits on a hairline
+# rule under the lead — use it for a count, a date range, or a note.
+title: Page header
+description: The large page title, lead paragraph and margin note
+fields:
+    title:
+        type: text
+        label: Title
+        default: "Work"
+    lead:
+        type: textarea
+        label: Lead paragraph
+        rows: 3
+        default: ""
+    meta:
+        type: text
+        label: Margin note
+        description: Small tracked line on the rule beneath the lead.
+        default: ""

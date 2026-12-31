@@ -1,0 +1,82 @@
+<Props
+    :links="[]"
+    :social="[]"
+    current="/"
+    name="Jack Reed"
+    role="Developer and designer"
+    bio="Rotterdam, since 2022. Available for product and interface work."
+    colophon="Set in Archivo and Literata. Built by hand."
+/>
+{{-- The identity column. Fixed to the left edge from lg up, where it is the whole navigation and never scrolls away; a plain top bar with a disclosure menu below that. Links come from site.json so every page carries the same set. --}}
+<header>
+
+    <div class="fixed inset-y-0 left-0 z-40 hidden w-[17rem] flex-col justify-between border-r border-line bg-canvas px-8 py-10 lg:flex">
+        <div>
+            <a href="/" aria-label="Homepage" class="inline-flex opacity-100 transition-opacity duration-300 ease-out hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                <Mark size="size-9" />
+            </a>
+
+            <p class="mt-6 font-display text-base font-medium tracking-tight text-ink">{name}</p>
+            <p class="mt-1 text-sm text-muted">{role}</p>
+
+            <p class="mt-8 max-w-[34ch] font-serif text-sm/6 text-pretty text-muted">{bio}</p>
+
+            <nav class="mt-10" aria-label="Main">
+                <ul role="list" class="flex flex-col gap-y-1">
+                    <Foreach links="link">
+                    <li class="text-sm">
+                        <!-- One markup for every link: aria-current alone marks the page you are on, so it can follow an in-place navigation -->
+                        <a href="{link.url}" <If condition="link.url == current"> aria-current="page" </If> class="group flex items-center gap-x-3 py-1 text-muted hover:text-ink aria-[current=page]:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                            <span class="h-px w-5 shrink-0 bg-line group-hover:bg-accent group-aria-[current=page]:bg-accent"></span>
+                            {link.text}
+                        </a>
+                    </li>
+                    </Foreach>
+                </ul>
+            </nav>
+        </div>
+
+        <div>
+            <ul role="list" class="flex flex-col gap-y-1">
+                <Foreach social="item">
+                <li class="text-sm">
+                    <a href="{item.url}" target="_blank" rel="noopener" class="text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{item.text}</a>
+                </li>
+                </Foreach>
+            </ul>
+
+            <p class="mt-8 max-w-[30ch] text-xs/5 text-pretty text-faint">{colophon}</p>
+        </div>
+    </div>
+
+    <div class="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-sm lg:hidden">
+        <div class="flex items-center gap-x-4 px-6 py-4">
+            <a href="/" aria-label="Homepage" class="flex flex-1 items-center gap-x-3 transition-opacity duration-300 ease-out hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                <Mark size="size-7" />
+                <p class="font-display text-base font-medium tracking-tight text-ink">{name}</p>
+            </a>
+
+            <details class="relative">
+                <summary class="flex size-11 cursor-pointer list-none items-center justify-center text-ink marker:hidden hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span class="sr-only">Open the menu</span>
+                    <svg viewBox="0 0 24 24" class="size-6 shrink-0 fill-current" aria-hidden="true"><path d="M3 6.25h18v1.5H3zM3 11.25h18v1.5H3zM3 16.25h18v1.5H3z"/></svg>
+                </summary>
+                <div class="absolute right-0 z-50 mt-4 w-60 border border-line bg-canvas p-2 shadow-lg shadow-ink/5">
+                    <ul role="list" class="flex flex-col">
+                        <Foreach links="link">
+                        <li class="text-base">
+                            <a href="{link.url}" class="flex px-4 py-3 text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{link.text}</a>
+                        </li>
+                        </Foreach>
+                        <Foreach social="item">
+                        <li class="text-base">
+                            <a href="{item.url}" target="_blank" rel="noopener" class="flex px-4 py-3 text-muted hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{item.text}</a>
+                        </li>
+                        </Foreach>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </div>
+
+</header>

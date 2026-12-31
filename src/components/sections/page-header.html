@@ -1,0 +1,17 @@
+<Props
+    title="Work"
+    lead=""
+    meta=""
+/>
+{{-- The masthead for an index page. Sized larger than anything on the home page, because here the title is the subject rather than the frame underneath it. --}}
+<section class="px-6 pt-12 pb-10 sm:px-10 sm:pt-20 sm:pb-14 lg:px-16">
+    <div class="mx-auto max-w-[64rem]">
+        <h1 class="display-hero max-w-[16ch] font-display font-semibold text-balance text-ink">{title}</h1>
+
+        <p class="mt-6 max-w-[58ch] text-base/7 text-pretty text-muted">{lead}</p>
+
+        <If meta>
+        <p class="margin-note mt-8 border-t border-line pt-4 text-faint">{meta}</p>
+        </If>
+    </div>
+</section>

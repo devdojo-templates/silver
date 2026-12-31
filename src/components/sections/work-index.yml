@@ -1,0 +1,47 @@
+# The register on the work page. Rows come from the works collection — the
+# same rows the work grid on the home page uses. Each row's screenshot is
+# raised under the cursor on hover rather than sitting in the list.
+title: Work index
+description: The typographic register of every project, with hover previews
+fields:
+    works:
+        type: repeater
+        label: Projects
+        add_button_label: "Add project"
+        item_label: title
+        sub_fields:
+            frame:
+                type: text
+                label: Number
+                default: "09"
+            title:
+                type: text
+                label: Title
+                default: "New project"
+            summary:
+                type: textarea
+                label: Summary
+                rows: 2
+                default: "One line on what the project was."
+            client:
+                type: text
+                label: Client
+                default: "Client name"
+            kind:
+                type: text
+                label: Kind
+                description: For example "Design system" or "Storefront rebuild".
+                default: "Product design and front-end"
+            year:
+                type: text
+                label: Year
+                default: "2026"
+            image:
+                type: image
+                label: Screen
+                description: Raised under the cursor as the reader passes the row.
+                default: "/images/ledger.jpg"
+            link:
+                type: url
+                label: Links to
+                default: "/work/new-project"

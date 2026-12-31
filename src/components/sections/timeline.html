@@ -1,0 +1,22 @@
+<Props
+    :timeline="[]"
+    heading="Selected history"
+/>
+{{-- A register of years. Two columns, hairline separated, no cards — the same margin treatment the work grid uses, applied to dates instead of screens. --}}
+<section class="border-t border-line px-6 py-16 sm:px-10 sm:py-24 lg:px-16">
+    <div class="mx-auto max-w-[64rem]">
+        <h2 class="display-sub font-display font-semibold text-ink">{heading}</h2>
+
+        <dl class="mt-8 border-t border-line">
+            <Foreach timeline="item">
+            <div class="grid grid-cols-1 gap-x-8 gap-y-1 border-b border-line py-5 sm:grid-cols-[7rem_1fr]">
+                <dt class="margin-note pt-1.5 text-faint">{item.year}</dt>
+                <dd>
+                    <p class="font-display text-base font-medium tracking-tight text-ink">{item.title}</p>
+                    <p class="mt-1 max-w-[62ch] text-base/6 text-pretty text-muted sm:text-sm/6">{item.detail}</p>
+                </dd>
+            </div>
+            </Foreach>
+        </dl>
+    </div>
+</section>

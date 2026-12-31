@@ -1,0 +1,9 @@
+# The article body. On the shipped pages this is the content column of the
+# matching collection row, so edit the writing in Content rather than here.
+title: Article body
+description: The prose column
+fields:
+    body:
+        type: richtext
+        label: Body
+        default: ""

@@ -1,0 +1,19 @@
+{
+    "name": "Silver",
+    "dialect": "html",
+    "description": "A developer and designer's personal site laid out as a printed index — a fixed identity rail, a numbered grid of project screens, and lists that raise a preview under the cursor as you read down them.",
+    "icon": "🖼",
+    "repo": "https://github.com/devdojo-templates/silver",
+    "order": 30,
+    "category": "portfolio",
+    "theme": "light",
+    "accent": "#1a1815",
+    "pages": [
+        "Home",
+        "Work",
+        "Project",
+        "Writing",
+        "Essay",
+        "About"
+    ]
+}
